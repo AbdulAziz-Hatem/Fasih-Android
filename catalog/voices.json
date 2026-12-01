@@ -10,7 +10,7 @@
         {
           "id": "Zayd",
           "nameEn": "Zayd (Compact)",
-          "nameAr": "Zayd (Compact)",
+          "nameAr": "زيد (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic",
           "gender": "male",
@@ -28,7 +28,7 @@
         {
           "id": "Zayd-Premium",
           "nameEn": "Zayd (Premium)",
-          "nameAr": "Zayd (Premium)",
+          "nameAr": "زيد (Premium)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -46,7 +46,7 @@
         {
           "id": "Jamal",
           "nameEn": "Jamal (Compact)",
-          "nameAr": "Jamal (Compact)",
+          "nameAr": "جمال (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -64,7 +64,7 @@
         {
           "id": "Jamal-Premium",
           "nameEn": "Jamal (Premium)",
-          "nameAr": "Jamal (Premium)",
+          "nameAr": "جمال (Premium)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -82,7 +82,7 @@
         {
           "id": "Haytham",
           "nameEn": "Haytham (Compact)",
-          "nameAr": "Haytham (Compact)",
+          "nameAr": "هيثم (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -100,7 +100,7 @@
         {
           "id": "Haytham-Premium",
           "nameEn": "Haytham (Premium)",
-          "nameAr": "Haytham (Premium)",
+          "nameAr": "هيثم (Premium)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -118,7 +118,7 @@
         {
           "id": "Leen",
           "nameEn": "Leen (Compact)",
-          "nameAr": "Leen (Compact)",
+          "nameAr": "لين (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -136,7 +136,7 @@
         {
           "id": "Leen-Premium",
           "nameEn": "Leen (Premium)",
-          "nameAr": "Leen (Premium)",
+          "nameAr": "لين (Premium)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -154,7 +154,7 @@
         {
           "id": "Aseel",
           "nameEn": "Aseel (Compact)",
-          "nameAr": "Aseel (Compact)",
+          "nameAr": "أصيل (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -172,7 +172,7 @@
         {
           "id": "Aseel-Premium",
           "nameEn": "Aseel (Premium)",
-          "nameAr": "Aseel (Premium)",
+          "nameAr": "أصيل (Premium)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -190,7 +190,7 @@
         {
           "id": "Jana",
           "nameEn": "Jana (Compact)",
-          "nameAr": "Jana (Compact)",
+          "nameAr": "جنى (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -208,7 +208,7 @@
         {
           "id": "Jana-Premium",
           "nameEn": "Jana (Premium)",
-          "nameAr": "Jana (Premium)",
+          "nameAr": "جنى (Premium)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -226,7 +226,7 @@
         {
           "id": "Samar",
           "nameEn": "Samar (Compact)",
-          "nameAr": "Samar (Compact)",
+          "nameAr": "سمر (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -244,7 +244,7 @@
         {
           "id": "Samar-Premium",
           "nameEn": "Samar (Premium)",
-          "nameAr": "Samar (Premium)",
+          "nameAr": "سمر (Premium)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -262,7 +262,7 @@
         {
           "id": "Rawan",
           "nameEn": "Rawan (Compact)",
-          "nameAr": "Rawan (Compact)",
+          "nameAr": "روان (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -280,7 +280,7 @@
         {
           "id": "Rawan-Premium",
           "nameEn": "Rawan (Premium)",
-          "nameAr": "Rawan (Premium)",
+          "nameAr": "روان (Premium)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -298,7 +298,7 @@
         {
           "id": "Jameel",
           "nameEn": "Jameel (Compact)",
-          "nameAr": "Jameel (Compact)",
+          "nameAr": "جميل (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -316,7 +316,7 @@
         {
           "id": "Jameel-Premium",
           "nameEn": "Jameel (Premium)",
-          "nameAr": "Jameel (Premium)",
+          "nameAr": "جميل (Premium)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -334,7 +334,7 @@
         {
           "id": "Jameela",
           "nameEn": "Jameela (Compact)",
-          "nameAr": "Jameela (Compact)",
+          "nameAr": "جميلة (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -352,7 +352,7 @@
         {
           "id": "Jameela-Premium",
           "nameEn": "Jameela (Premium)",
-          "nameAr": "Jameela (Premium)",
+          "nameAr": "جميلة (Premium)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -370,7 +370,7 @@
         {
           "id": "Nour",
           "nameEn": "Nour (Compact)",
-          "nameAr": "Nour (Compact)",
+          "nameAr": "نور (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -388,7 +388,7 @@
         {
           "id": "Sami",
           "nameEn": "Sami (Compact)",
-          "nameAr": "Sami (Compact)",
+          "nameAr": "سامي (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -406,7 +406,7 @@
         {
           "id": "Faris",
           "nameEn": "Faris (Compact)",
-          "nameAr": "Faris (Compact)",
+          "nameAr": "فارس (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -424,7 +424,7 @@
         {
           "id": "Huda",
           "nameEn": "Huda (Compact)",
-          "nameAr": "Huda (Compact)",
+          "nameAr": "هدى (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -442,7 +442,7 @@
         {
           "id": "Reem",
           "nameEn": "Reem (Compact)",
-          "nameAr": "Reem (Compact)",
+          "nameAr": "ريم (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -460,7 +460,7 @@
         {
           "id": "Karim",
           "nameEn": "Karim (Compact)",
-          "nameAr": "Karim (Compact)",
+          "nameAr": "كريم (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -478,7 +478,7 @@
         {
           "id": "Lamees",
           "nameEn": "Lamees (Compact)",
-          "nameAr": "Lamees (Compact)",
+          "nameAr": "لميس (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -496,7 +496,7 @@
         {
           "id": "Riad",
           "nameEn": "Riad (Compact)",
-          "nameAr": "Riad (Compact)",
+          "nameAr": "رياض (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -514,7 +514,7 @@
         {
           "id": "Rima",
           "nameEn": "Rima (Compact)",
-          "nameAr": "Rima (Compact)",
+          "nameAr": "ريما (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -532,7 +532,7 @@
         {
           "id": "Amjad",
           "nameEn": "Amjad (Compact)",
-          "nameAr": "Amjad (Compact)",
+          "nameAr": "أمجد (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -550,7 +550,7 @@
         {
           "id": "Nabil",
           "nameEn": "Nabil (Compact)",
-          "nameAr": "Nabil (Compact)",
+          "nameAr": "نبيل (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -568,7 +568,7 @@
         {
           "id": "Shahrazad",
           "nameEn": "Shahrazad (Compact)",
-          "nameAr": "Shahrazad (Compact)",
+          "nameAr": "شهرزاد (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -586,7 +586,7 @@
         {
           "id": "Aisha",
           "nameEn": "Aisha (Compact)",
-          "nameAr": "Aisha (Compact)",
+          "nameAr": "عائشة (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
@@ -604,7 +604,7 @@
         {
           "id": "Bassel",
           "nameEn": "Bassel (Compact)",
-          "nameAr": "Bassel (Compact)",
+          "nameAr": "باسل (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -622,7 +622,7 @@
         {
           "id": "Hadi",
           "nameEn": "Hadi (Compact)",
-          "nameAr": "Hadi (Compact)",
+          "nameAr": "هادي (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "male",
@@ -640,7 +640,7 @@
         {
           "id": "Rana",
           "nameEn": "Rana (Compact)",
-          "nameAr": "Rana (Compact)",
+          "nameAr": "رنا (Compact)",
           "languageId": "Arabic",
           "voiceDirLang": "Arabic_fasih",
           "gender": "female",
