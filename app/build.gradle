@@ -1,0 +1,118 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing is read from keystore.properties (not committed):
+//   storeFile=/path/to/fasih_release.keystore
+//   storePassword=...
+//   keyAlias=fasih
+//   keyPassword=...
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'org.pbt.fasih'
+    compileSdk rootProject.ext.fasihCompileSdk
+
+    defaultConfig {
+        applicationId 'org.pbt.fasih'
+        minSdk rootProject.ext.fasihMinSdk
+        targetSdk rootProject.ext.fasihTargetSdk
+        versionCode 1
+        versionName '1.0'
+        multiDexEnabled true
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+    }
+
+    compileOptions {
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreProps['storeFile']) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (keystoreProps['storeFile']) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+        jniLibs {
+            // The native libraries are prebuilt (see native/ for their sources)
+            // and stored uncompressed-extractable as in previous releases.
+            useLegacyPackaging true
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.documentfile:documentfile:1.0.1'
+
+    def lifecycle_version = '2.5.1'
+    implementation "androidx.lifecycle:lifecycle-livedata:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-service:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version"
+
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
+    implementation 'androidx.preference:preference:1.2.0'
+    implementation 'androidx.recyclerview:recyclerview:1.2.1'
+    implementation 'androidx.work:work-runtime:2.8.1'
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'com.google.guava:guava:31.1-android'
+    implementation 'com.squareup.moshi:moshi:1.14.0'
+
+    implementation 'com.google.android.exoplayer:exoplayer-core:2.18.7'
+    implementation 'com.google.android.exoplayer:exoplayer-ui:2.18.7'
+
+    // ONNX Runtime 1.27.1 built for Fasih with only the operators of the Rawi model and without
+    // KleidiAI (see the ort-build workflow); its native libraries are in src/main/jniLibs.
+    implementation files('libs/onnxruntime-1.27.1.jar')
+
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.0.3'
+}
+
+// Development helper: copies the runtime dependency jars to build/deps so the
+// JVM differential tests can load the app classes outside Android.
+tasks.register('copyRuntimeJars', Copy) {
+    from(configurations.releaseRuntimeClasspath.incoming.artifactView {
+        attributes { attribute(Attribute.of('artifactType', String), 'android-classes-jar') }
+    }.files)
+    into layout.buildDirectory.dir('deps')
+}

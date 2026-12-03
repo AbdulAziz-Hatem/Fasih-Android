@@ -1,0 +1,146 @@
+name: Build Android libRHVoice_jni.so with WORLD
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-android-so:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout overlay repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install SCons
+        run: |
+          sudo apt-get -q -y update
+          sudo apt-get -q -y install scons
+
+      - name: Clone RHVoice 1.18.4 with submodules and Opus 1.5.2
+        run: |
+          git clone --branch 1.18.4 --depth 1 --recurse-submodules --shallow-submodules https://github.com/RHVoice/RHVoice.git RHVoice
+          git clone --depth 1 -b v1.5.2 https://github.com/xiph/opus.git opus
+
+      - name: Build static libopus 1.5.2 for Android (arm64-v8a & armeabi-v7a)
+        run: |
+          NDK_DIR="${ANDROID_HOME}/ndk/25.1.8937393"
+          if [ ! -d "${NDK_DIR}" ]; then
+            SDKM="$(command -v sdkmanager || ls -d ${ANDROID_HOME}/cmdline-tools/*/bin/sdkmanager | head -n1)"
+            yes | "${SDKM}" --sdk_root="${ANDROID_HOME}" "ndk;25.1.8937393" >/dev/null
+          fi
+          TC="${NDK_DIR}/build/cmake/android.toolchain.cmake"
+          for ABI in arm64-v8a armeabi-v7a; do
+            EXTRA=""
+            if [ "$ABI" = "armeabi-v7a" ]; then EXTRA="-DANDROID_ARM_NEON=ON"; fi
+            cmake -S opus -B "opus_build_${ABI}" \
+              -DCMAKE_TOOLCHAIN_FILE="${TC}" \
+              -DANDROID_ABI="${ABI}" \
+              -DANDROID_PLATFORM=android-21 \
+              ${EXTRA} \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+              -DOPUS_BUILD_PROGRAMS=OFF \
+              -DOPUS_BUILD_TESTING=OFF
+            cmake --build "opus_build_${ABI}" -j"$(nproc)" --target opus
+          done
+
+      - name: Generate Boost headers and apply WORLD vocoder + unit-selection + JNI overlay
+        run: |
+          cd RHVoice
+          scons external/libs/boost/include/boost
+          cp -r ../world src/core/world
+          patch -p1 < ../patches/rhvoice-world-vocoder.patch
+          cp ../arabic_lang/arabic.hpp src/include/core/arabic.hpp
+          cp ../arabic_lang/arabic.cpp src/core/arabic.cpp
+          cp ../unit/us_core.hpp src/include/core/us_core.hpp
+          cp ../unit/us_engine_impl.hpp src/include/core/us_engine_impl.hpp
+          cp ../unit/us_core.cpp src/core/us_core.cpp
+          cp ../unit/us_engine_impl.cpp src/core/us_engine_impl.cpp
+          mkdir -p src/core/miniz
+          cp ../unit/miniz/miniz.c src/core/miniz/miniz.c
+          cp ../unit/miniz/miniz.h src/core/miniz/miniz.h
+          python3 -c '
+          lp = "src/core/language.cpp"
+          ls = open(lp).read()
+          t1 = "#include \"core/vietnamese.hpp\"\n"
+          t2 = "register_language<vietnamese_info>(\"Vietnamese\",1);\n"
+          assert t1 in ls and t2 in ls, "Missing anchor in language.cpp"
+          ls = ls.replace(t1, t1 + "#include \"core/arabic.hpp\"\n", 1)
+          ls = ls.replace(t2, t2 + "    register_language<arabic_info>(\"Arabic\",1);\n", 1)
+          open(lp, "w").write(ls)
+          hp = "src/include/core/hts_engine_pool.hpp"
+          hs = open(hp).read()
+          ht1 = "#include \"str_hts_engine_impl.hpp\"\n"
+          ht2 = "      prototypes.push_back(hts_engine_impl::pointer(new str_hts_engine_impl(info_)));\n"
+          assert ht1 in hs and ht2 in hs, "Missing anchor in hts_engine_pool.hpp"
+          hs = hs.replace(ht1, ht1 + "#include \"us_engine_impl.hpp\"\n", 1)
+          hs = hs.replace(ht2, "      if(is_unit_voice(info_))\n        prototypes.push_back(hts_engine_impl::pointer(new us_engine_impl(info_)));\n      else\n  " + ht2, 1)
+          open(hp, "w").write(hs)
+          p = "src/core/hts_vocoder_wrapper.cpp"
+          s = open(p).read()
+          if "#ifndef M_PI" not in s:
+              s = s.replace("#include <cmath>\n", "#include <cmath>\n#ifndef M_PI\n#define M_PI 3.14159265358979323846\n#endif\n", 1)
+              open(p, "w").write(s)
+          '
+          rm -rf src/android/RHVoice-core/src/main/jni
+          cp -r ../jni src/android/RHVoice-core/src/main/jni
+          mkdir -p src/android/RHVoice-core/src/main/jni/opus/include
+          cp -r ../opus/include/* src/android/RHVoice-core/src/main/jni/opus/include/
+          mkdir -p src/android/RHVoice-core/src/main/jni/prebuilt/arm64-v8a src/android/RHVoice-core/src/main/jni/prebuilt/armeabi-v7a
+          cp ../opus_build_arm64-v8a/libopus.a src/android/RHVoice-core/src/main/jni/prebuilt/arm64-v8a/
+          cp ../opus_build_armeabi-v7a/libopus.a src/android/RHVoice-core/src/main/jni/prebuilt/armeabi-v7a/
+          python3 -c '
+          p = "src/android/build.gradle"
+          s = open(p).read()
+          s = s.replace("ext.myMinSdkVersion = 19", "ext.myMinSdkVersion = 21")
+          open(p, "w").write(s)
+
+          p2 = "src/android/RHVoice-core/build.gradle"
+          s2 = open(p2).read()
+          s2 = s2.replace("abiFilters \x27armeabi-v7a\x27, \x27x86\x27, \x27arm64-v8a\x27, \x27x86_64\x27", "abiFilters \x27armeabi-v7a\x27, \x27arm64-v8a\x27")
+          open(p2, "w").write(s2)
+          '
+
+      - name: Build native libraries (NDK 25.1.8937393, devRelease)
+        working-directory: RHVoice/src/android
+        run: |
+          ./gradlew :RHVoice-core:mergeDevReleaseNativeLibs :RHVoice-core:stripDevReleaseDebugSymbols --no-daemon --stacktrace
+
+      - name: Collect and inspect built .so files
+        run: |
+          mkdir -p out_so/stripped/arm64-v8a out_so/stripped/armeabi-v7a out_so/unstripped/arm64-v8a out_so/unstripped/armeabi-v7a
+          find RHVoice/src/android/RHVoice-core/build/intermediates -name "libRHVoice_jni.so" -exec file {} +
+          UNSTR_64="$(find RHVoice/src/android/RHVoice-core/build/intermediates/cxx -path '*/obj/local/arm64-v8a/libRHVoice_jni.so' | head -n1)"
+          UNSTR_32="$(find RHVoice/src/android/RHVoice-core/build/intermediates/cxx -path '*/obj/local/armeabi-v7a/libRHVoice_jni.so' | head -n1)"
+          cp "$UNSTR_64" out_so/unstripped/arm64-v8a/
+          cp "$UNSTR_32" out_so/unstripped/armeabi-v7a/
+          STRIP_BIN="$(ls -d ${ANDROID_HOME}/ndk/25.1.8937393/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip | head -n1)"
+          STRIPPED_64="$(find RHVoice/src/android/RHVoice-core/build/intermediates/stripped_native_libs -path '*/arm64-v8a/libRHVoice_jni.so' | head -n1 || true)"
+          STRIPPED_32="$(find RHVoice/src/android/RHVoice-core/build/intermediates/stripped_native_libs -path '*/armeabi-v7a/libRHVoice_jni.so' | head -n1 || true)"
+          if [ -n "$STRIPPED_64" ] && [ -n "$STRIPPED_32" ]; then
+            cp "$STRIPPED_64" out_so/stripped/arm64-v8a/
+            cp "$STRIPPED_32" out_so/stripped/armeabi-v7a/
+          else
+            cp out_so/unstripped/arm64-v8a/libRHVoice_jni.so out_so/stripped/arm64-v8a/
+            cp out_so/unstripped/armeabi-v7a/libRHVoice_jni.so out_so/stripped/armeabi-v7a/
+            "$STRIP_BIN" --strip-unneeded out_so/stripped/arm64-v8a/libRHVoice_jni.so out_so/stripped/armeabi-v7a/libRHVoice_jni.so
+          fi
+          ls -lh out_so/stripped/*/* out_so/unstripped/*/*
+          nm -D out_so/stripped/arm64-v8a/libRHVoice_jni.so | grep Java_org_pbt_fasih_TTSEngine
+          nm -D out_so/stripped/armeabi-v7a/libRHVoice_jni.so | grep Java_org_pbt_fasih_TTSEngine
+          readelf -d out_so/stripped/arm64-v8a/libRHVoice_jni.so | grep -E "NEEDED|SONAME"
+          readelf -d out_so/stripped/armeabi-v7a/libRHVoice_jni.so | grep -E "NEEDED|SONAME"
+          readelf -l out_so/stripped/arm64-v8a/libRHVoice_jni.so | grep -A1 LOAD
+
+      - name: Upload built .so artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rhvoice-world-jni-so
+          path: out_so/

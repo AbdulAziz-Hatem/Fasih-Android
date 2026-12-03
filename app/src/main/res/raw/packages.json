@@ -1,0 +1,134 @@
+{
+  "languages": [
+    {
+      "lang2code": "ar",
+      "lang3code": "ara",
+      "testMessage": "إذا كنت تسمع هذا الصوت، فإن المحرك يعمل بشكل صحيح.",
+      "name": "Arabic",
+      "version": {
+        "major": 1,
+        "minor": 1
+      },
+      "dataUrl": "",
+      "dataMd5": "",
+      "id": "arabic",
+      "voices": [
+        {
+          "name": "Zayd",
+          "ctry2code": "EG",
+          "ctry3code": "EGY",
+          "demoUrl": "",
+          "version": {
+            "major": 4,
+            "minor": 0
+          },
+          "dataUrl": "",
+          "dataMd5": "",
+          "id": "zayd"
+        },
+        {
+          "name": "Jamal",
+          "ctry2code": "SA",
+          "ctry3code": "SAU",
+          "demoUrl": "",
+          "version": {
+            "major": 4,
+            "minor": 1
+          },
+          "dataUrl": "",
+          "dataMd5": "",
+          "id": "jamal"
+        },
+        {
+          "name": "Nour",
+          "ctry2code": "EG",
+          "ctry3code": "EGY",
+          "demoUrl": "",
+          "version": {
+            "major": 4,
+            "minor": 1
+          },
+          "dataUrl": "",
+          "dataMd5": "",
+          "id": "nour"
+        },
+        {
+          "name": "Sami",
+          "ctry2code": "SY",
+          "ctry3code": "SYR",
+          "demoUrl": "",
+          "version": {
+            "major": 4,
+            "minor": 1
+          },
+          "dataUrl": "",
+          "dataMd5": "",
+          "id": "sami"
+        },
+        {
+          "name": "Faris",
+          "ctry2code": "SA",
+          "ctry3code": "SAU",
+          "demoUrl": "",
+          "version": {
+            "major": 4,
+            "minor": 1
+          },
+          "dataUrl": "",
+          "dataMd5": "",
+          "id": "faris"
+        },
+        {
+          "name": "Huda",
+          "ctry2code": "SA",
+          "ctry3code": "SAU",
+          "demoUrl": "",
+          "version": {
+            "major": 4,
+            "minor": 1
+          },
+          "dataUrl": "",
+          "dataMd5": "",
+          "id": "huda"
+        }
+      ]
+    },
+    {
+      "lang2code": "en",
+      "lang3code": "eng",
+      "testMessage": "This is a test of Fasih English speech synthesis.",
+      "name": "English",
+      "version": {
+        "major": 1,
+        "minor": 0
+      },
+      "dataUrl": "",
+      "dataMd5": "",
+      "id": "english",
+      "voices": [
+        {
+          "name": "Slt",
+          "ctry2code": "US",
+          "ctry3code": "USA",
+          "demoUrl": "",
+          "version": {
+            "major": 4,
+            "minor": 1
+          },
+          "dataUrl": "",
+          "dataMd5": "",
+          "id": "slt"
+        }
+      ]
+    }
+  ],
+  "defaultVoices": {
+    "ar": {
+      "*": "zayd"
+    },
+    "en": {
+      "*": "slt"
+    }
+  },
+  "ttl": 86400
+}

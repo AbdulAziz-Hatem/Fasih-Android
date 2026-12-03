@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- onnxruntime-android declares minSdk 24. Fasih keeps minSdk 21 as in
+         every previous release; ArabicDiacritizer catches any load failure, so
+         on Android 5/6 the diacritizer is simply unavailable. -->
+    <uses-sdk tools:overrideLibrary="ai.onnxruntime" />
+
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".MyApplication"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RHVoice">
+
+        <service
+            android:name=".RHVoiceService"
+            android:exported="true"
+            android:label="@string/tts_engine_name">
+            <intent-filter>
+                <action android:name="android.intent.action.TTS_SERVICE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="android.speech.tts"
+                android:resource="@xml/tts_engine" />
+        </service>
+
+        <activity
+            android:name=".CheckTTSData"
+            android:exported="true"
+            android:label="@string/tts_engine_name"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.speech.tts.engine.CHECK_TTS_DATA" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SampleTextActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.speech.tts.engine.GET_SAMPLE_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/settings"
+            android:theme="@style/Theme.RHVoice">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".GeneralSettingsActivity"
+            android:exported="false"
+            android:label="@string/general_settings"
+            android:theme="@style/Theme.RHVoice" />
+
+        <activity
+            android:name=".AdvancedSettingsActivity"
+            android:exported="false"
+            android:label="@string/advanced_settings_title"
+            android:theme="@style/Theme.RHVoice" />
+
+        <activity
+            android:name=".SecondaryVoiceSettingsActivity"
+            android:exported="false"
+            android:label="@string/secondary_voice_settings"
+            android:theme="@style/Theme.RHVoice" />
+
+        <activity
+            android:name=".VoiceCustomizationActivity"
+            android:exported="false"
+            android:label="@string/voice_customization_settings"
+            android:theme="@style/Theme.RHVoice" />
+
+        <activity
+            android:name=".PreprocessingSettingsActivity"
+            android:exported="false"
+            android:label="@string/preprocessing_settings"
+            android:theme="@style/Theme.RHVoice" />
+
+        <activity
+            android:name=".DictionaryActivity"
+            android:exported="true"
+            android:label="@string/dictionary"
+            android:theme="@style/Theme.RHVoice">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" android:scheme="content" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/json" android:scheme="file" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ErrorReportActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.RHVoice.Translucent" />
+
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false"
+            android:label="@string/about_app"
+            android:theme="@style/Theme.RHVoice" />
+
+        <activity
+            android:name=".VoiceLanguagesActivity"
+            android:exported="false"
+            android:label="@string/choose_language_title"
+            android:theme="@style/Theme.RHVoice" />
+
+        <activity
+            android:name=".VoicesListActivity"
+            android:exported="false"
+            android:label=""
+            android:theme="@style/Theme.RHVoice" />
+
+        <activity
+            android:name=".VoiceDownloadActivity"
+            android:enableOnBackInvokedCallback="false"
+            android:exported="false"
+            android:label="@string/voice_downloading_generic"
+            android:theme="@style/Theme.RHVoice" />
+
+        <service
+            android:name=".VoiceDownloadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+
+        <receiver
+            android:name=".VoiceDownloadService$CancelReceiver"
+            android:exported="false" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <service
+            android:name=".ImportConfigService"
+            android:exported="false" />
+
+    </application>
+</manifest>

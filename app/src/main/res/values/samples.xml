@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="sample_languages" translatable="false">
+        <item>ara</item>
+        <item>ar</item>
+        <item>eng</item>
+        <item>en</item>
+        <item>fra</item>
+        <item>fre</item>
+        <item>fr</item>
+        <item>spa</item>
+        <item>es</item>
+        <item>por</item>
+        <item>pt</item>
+        <item>rus</item>
+        <item>ru</item>
+        <item>ukr</item>
+        <item>uk</item>
+        <item>bel</item>
+        <item>be</item>
+        <item>pol</item>
+        <item>pl</item>
+        <item>ces</item>
+        <item>cze</item>
+        <item>cs</item>
+        <item>slk</item>
+        <item>slo</item>
+        <item>sk</item>
+        <item>hrv</item>
+        <item>hr</item>
+        <item>srp</item>
+        <item>sr</item>
+        <item>ron</item>
+        <item>rum</item>
+        <item>ro</item>
+        <item>sqi</item>
+        <item>alb</item>
+        <item>sq</item>
+        <item>mkd</item>
+        <item>mac</item>
+        <item>mk</item>
+        <item>kat</item>
+        <item>geo</item>
+        <item>ka</item>
+        <item>epo</item>
+        <item>eo</item>
+        <item>vie</item>
+        <item>vi</item>
+        <item>tuk</item>
+        <item>tk</item>
+        <item>tur</item>
+        <item>tr</item>
+        <item>uzb</item>
+        <item>uz</item>
+        <item>kir</item>
+        <item>ky</item>
+        <item>tat</item>
+        <item>tt</item>
+        <item>tsn</item>
+        <item>tn</item>
+        <item>ltz</item>
+        <item>lb</item>
+        <item>nep</item>
+        <item>ne</item>
+    </string-array>
+    <string-array name="sample_messages" translatable="false">
+        <item>مَرْحَبًا، هَذَا نَمُوذَجٌ لِتَجْرِبَةِ الصَّوْتِ الْعَرَبِيِّ فِي مُحَرِّكِ فَصِيح.</item>
+        <item>مَرْحَبًا، هَذَا نَمُوذَجٌ لِتَجْرِبَةِ الصَّوْتِ الْعَرَبِيِّ فِي مُحَرِّكِ فَصِيح.</item>
+        <item>Hello, this is a sample of the English voice.</item>
+        <item>Hello, this is a sample of the English voice.</item>
+        <item>Bonjour, ceci est un exemple de voix française.</item>
+        <item>Bonjour, ceci est un exemple de voix française.</item>
+        <item>Bonjour, ceci est un exemple de voix française.</item>
+        <item>Hola, esta es una muestra de voz en español.</item>
+        <item>Hola, esta es una muestra de voz en español.</item>
+        <item>Olá, esta é uma amostra da voz em português.</item>
+        <item>Olá, esta é uma amostra da voz em português.</item>
+        <item>Здравствуйте, это образец русского голоса.</item>
+        <item>Здравствуйте, это образец русского голоса.</item>
+        <item>Вітаю, це зразок українського голосу.</item>
+        <item>Вітаю, це зразок українського голосу.</item>
+        <item>Вітаю, гэта ўзор беларускага голасу.</item>
+        <item>Вітаю, гэта ўзор беларускага голасу.</item>
+        <item>Cześć, to jest próbka głosu polskiego.</item>
+        <item>Cześć, to jest próbka głosu polskiego.</item>
+        <item>Dobrý den, toto je ukázka českého hlasu.</item>
+        <item>Dobrý den, toto je ukázka českého hlasu.</item>
+        <item>Dobrý den, toto je ukázka českého hlasu.</item>
+        <item>Dobrý deň, toto je ukážka slovenského hlasu.</item>
+        <item>Dobrý deň, toto je ukážka slovenského hlasu.</item>
+        <item>Dobrý deň, toto je ukážka slovenského hlasu.</item>
+        <item>Pozdrav, ovo je uzorak hrvatskog glasa.</item>
+        <item>Pozdrav, ovo je uzorak hrvatskog glasa.</item>
+        <item>Здраво, ово је узорак српског гласа.</item>
+        <item>Здраво, ово је узорак српског гласа.</item>
+        <item>Bună ziua, acesta este un exemplu de voce românească.</item>
+        <item>Bună ziua, acesta este un exemplu de voce românească.</item>
+        <item>Bună ziua, acesta este un exemplu de voce românească.</item>
+        <item>Përshëndetje, ky është një shembull i zërit shqip.</item>
+        <item>Përshëndetje, ky është një shembull i zërit shqip.</item>
+        <item>Përshëndetje, ky është një shembull i zërit shqip.</item>
+        <item>Здраво, ова е примерок од македонскиот глас.</item>
+        <item>Здраво, ова е примерок од македонскиот глас.</item>
+        <item>Здраво, ова е примерок од македонскиот глас.</item>
+        <item>გამარჯობა, ეს არის ქართული ხმის ნიმუში.</item>
+        <item>გამარჯობა, ეს არის ქართული ხმის ნიმუში.</item>
+        <item>გამარჯობა, ეს არის ქართული ხმის ნიმუში.</item>
+        <item>Saluton, ĉi tio estas ekzemplo de Esperanta voĉo.</item>
+        <item>Saluton, ĉi tio estas ekzemplo de Esperanta voĉo.</item>
+        <item>Xin chào, đây là mẫu giọng nói tiếng Việt.</item>
+        <item>Xin chào, đây là mẫu giọng nói tiếng Việt.</item>
+        <item>Salam, bu türkmen sesiniň nusgasydyr.</item>
+        <item>Salam, bu türkmen sesiniň nusgasydyr.</item>
+        <item>Merhaba, bu Türkçe ses örneğidir.</item>
+        <item>Merhaba, bu Türkçe ses örneğidir.</item>
+        <item>Salom, bu o‘zbekcha ovoz namunasi.</item>
+        <item>Salom, bu o‘zbekcha ovoz namunasi.</item>
+        <item>Саламатсызбы, бул кыргыз үнүнүн үлгүсү.</item>
+        <item>Саламатсызбы, бул кыргыз үнүнүн үлгүсү.</item>
+        <item>Исәнмесез, бу татар тавышы үрнәге.</item>
+        <item>Исәнмесез, бу татар тавышы үрнәге.</item>
+        <item>Dumela, seno ke sekai sa lentswe la Setswana.</item>
+        <item>Dumela, seno ke sekai sa lentswe la Setswana.</item>
+        <item>Moien, dat hei ass eng Prouf vun der Lëtzebuerger Stëmm.</item>
+        <item>Moien, dat hei ass eng Prouf vun der Lëtzebuerger Stëmm.</item>
+        <item>नमस्ते, यो नेपाली आवाजको नमुना हो।</item>
+        <item>नमस्ते, यो नेपाली आवाजको नमुना हो।</item>
+    </string-array>
+</resources>

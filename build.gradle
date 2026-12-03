@@ -1,0 +1,9 @@
+plugins {
+    id 'com.android.application' version '8.9.2' apply false
+}
+
+ext {
+    fasihMinSdk = 21
+    fasihCompileSdk = 36
+    fasihTargetSdk = 36
+}

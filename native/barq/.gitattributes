@@ -1,0 +1,20 @@
+* text=auto
+
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.h text eol=lf
+*.inc text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+CMakeLists.txt text eol=lf
+Makefile text eol=lf
+
+*.bat text eol=crlf
+
+*.tash binary
+*.so binary
+*.dll binary
+*.exe binary
+*.lib binary
