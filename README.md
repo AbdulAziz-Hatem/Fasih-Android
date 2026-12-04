@@ -29,7 +29,7 @@ The voices our team trained (Zayd, Aseel, Reem and Aisha) are described in [Voic
 Statistical voices built with the standard RHVoice architecture. They are small and very fast.
 
 - **Arabic:** Zayd (Compact), our voice, included in the app.
-- **Other languages:** 73 voices in 25 languages from the RHVoice project, such as BDL, SLT and Jenny in English. Any of them can be used as the secondary voice.
+- **Other languages:** 72 voices in 25 languages from the official RHVoice project, such as BDL and SLT in English, plus the English voice Jenny, taken from [its add-on](https://nvda.ru/nvda-rhvoice) in the Russian NVDA add-on store. Any of them can be used as the secondary voice.
 
 ### 2. Fasih voices
 
