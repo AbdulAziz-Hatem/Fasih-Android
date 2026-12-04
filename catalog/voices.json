@@ -847,6 +847,24 @@
           "packageFormat": "rhvoice"
         },
         {
+          "id": "Jenny",
+          "nameEn": "Jenny",
+          "nameAr": "Jenny",
+          "languageId": "English",
+          "voiceDirLang": "English",
+          "gender": "female",
+          "version": "4.0",
+          "dataUrl": "https://raw.githubusercontent.com/PlanetBlindTech/Fasih-Android/main/voices/English/Jenny/RHVoice-voice-English-Jenny-v4.0.zip",
+          "dataMd5": "ptBd4gw8SMMO3xuso8S0Cw==",
+          "sizeBytes": 2928145,
+          "sampleUrl": "https://raw.githubusercontent.com/PlanetBlindTech/Fasih-Android/main/voices/English/Jenny/Jenny.mp3",
+          "hasSample": true,
+          "hasConsonantRepair": false,
+          "quality": "official",
+          "architecture": "hts",
+          "packageFormat": "rhvoice"
+        },
+        {
           "id": "Ksp",
           "nameEn": "Ksp",
           "nameAr": "Ksp",

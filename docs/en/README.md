@@ -77,7 +77,7 @@ From the options menu at the top of the screen you reach: **Settings**, **Manage
 
 ## 3. Voices
 
-The voice catalog has 114 voices in 26 languages, of two types. In none of them does a neural network generate the sound: the only neural part of Fasih is the diacritization of Arabic text.
+The voice catalog has 115 voices in 26 languages, of two types. In none of them does a neural network generate the sound: the only neural part of Fasih is the diacritization of Arabic text.
 
 The voices our team trained (Zayd, Aseel, Reem and Aisha) are described in [Voices trained by Planet Blind Tech](voices.md).
 
@@ -86,7 +86,7 @@ The voices our team trained (Zayd, Aseel, Reem and Aisha) are described in [Voic
 Statistical voices built with the standard RHVoice architecture. They are small and very fast.
 
 - **Arabic:** Zayd (Compact), Planet Blind Tech's voice, included in the app.
-- **Other languages:** 72 voices in 25 languages from the official RHVoice project, such as BDL and SLT in English. Any of them can be used as the secondary voice.
+- **Other languages:** 73 voices in 25 languages from the RHVoice project, such as BDL, SLT and Jenny in English. Any of them can be used as the secondary voice.
 
 ### Fasih voices
 
