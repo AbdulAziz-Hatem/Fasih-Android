@@ -1,6 +1,6 @@
 # Fasih for Android user guide
 
-Fasih is a text-to-speech engine for Android. It runs the voices of Riad Assoum's [Fasih](https://github.com/riadassoum/Fasih) project and is developed by the [Planet Blind Tech](https://github.com/PlanetBlindTech) team. This guide explains everything in the app: the voices and how to manage them, the settings, how text is read, the dictionary, updates, and solutions to common problems.
+Fasih is a text-to-speech engine for Android. It runs the voices of Riad Assoum's [Fasih](https://github.com/riadassoum/Fasih) project and is developed by the [Planet Blind Tech](https://github.com/PlanetBlindTech) team. It grew out of our earlier app, [RHVoice Arabic](https://github.com/PlanetBlindTech/rhvoice-arabic). This guide explains everything in the app: the voices and how to manage them, the settings, how text is read, the dictionary, updates, and solutions to common problems.
 
 You can also watch the [video tutorial of the app on YouTube](https://youtu.be/DQAPEc34_gU) (in Arabic).
 
@@ -413,7 +413,6 @@ Either way you press send yourself, and you can write at the top of the message 
 
 ### Credits
 
-- **[RHVoice Arabic](https://github.com/PlanetBlindTech/rhvoice-arabic):** our earlier app, which Fasih for Android grew out of. Thanks to everyone who used it and sent us their feedback.
 - **[Riad Assoum](https://github.com/riadassoum):** developer of the Fasih project, who made its voices, its Arabic language rules and its engine changes, and released them as open source.
 - **[Olga Yakovleva](https://github.com/Olga-Yakovleva) and the contributors to [RHVoice](https://github.com/RHVoice/RHVoice):** the engine Fasih is built on.
 - **[Jarbas](https://github.com/JarbasAl) of [TigreGotico](https://huggingface.co/TigreGotico):** for the Rawi diacritization model.

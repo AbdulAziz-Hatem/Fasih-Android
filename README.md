@@ -220,13 +220,6 @@ The app is a Gradle project. Building it needs JDK 17 and the Android SDK (API 3
 
 We sincerely thank everyone who helped bring this project to life, especially:
 
-- **[RHVoice Arabic](https://github.com/PlanetBlindTech/rhvoice-arabic)**, our earlier app, which Fasih for Android grew out of. It gave this app:
-  - the Zayd voice and its Arabic language rules;
-  - the built-in pronunciation dictionary and the user dictionary;
-  - the emoji and symbol names;
-  - the design of the audio filter.
-
-  Thanks to everyone who used it and sent us their feedback.
 - **[Riad Assoum](https://github.com/riadassoum)**, developer of the [Fasih](https://github.com/riadassoum/Fasih) project. He made its voices, its Arabic language rules and its engine changes, and released them as open source.
 - **[Olga Yakovleva](https://github.com/Olga-Yakovleva)** and the contributors to [RHVoice](https://github.com/RHVoice/RHVoice), the engine Fasih is built on. Also the English voice BDL, from the CMU ARCTIC database.
 - **[Jarbas](https://github.com/JarbasAl)** of [TigreGotico](https://huggingface.co/TigreGotico), for the Rawi diacritization model and his great interest in Arabic.

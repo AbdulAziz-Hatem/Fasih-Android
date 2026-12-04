@@ -1,6 +1,6 @@
 # دليل استخدام فصيح لأندرويد
 
-فصيح محرّك لتحويل النص إلى كلام على أندرويد، يشغّل أصوات مشروع [فصيح](https://github.com/riadassoum/Fasih) لرياض أسوم، ويطوّره فريق [كوكب المكفوفين التقني](https://github.com/PlanetBlindTech). يشرح هذا الدليل كل ما في التطبيق: الأصوات، وإدارتها، والإعدادات، وطريقة قراءة النصوص، والقاموس، والتحديثات، وحلول المشكلات الشائعة.
+فصيح محرّك لتحويل النص إلى كلام على أندرويد، يشغّل أصوات مشروع [فصيح](https://github.com/riadassoum/Fasih) لرياض أسوم، ويطوّره فريق [كوكب المكفوفين التقني](https://github.com/PlanetBlindTech)، وقد نشأ من تطبيقنا السابق [RHVoice Arabic](https://github.com/PlanetBlindTech/rhvoice-arabic). يشرح هذا الدليل كل ما في التطبيق: الأصوات، وإدارتها، والإعدادات، وطريقة قراءة النصوص، والقاموس، والتحديثات، وحلول المشكلات الشائعة.
 
 ويمكنك أيضاً مشاهدة [شرح التطبيق بالفيديو على يوتيوب](https://youtu.be/DQAPEc34_gU).
 
@@ -413,7 +413,6 @@
 
 ### شكر وعرفان
 
-- **[RHVoice Arabic](https://github.com/PlanetBlindTech/rhvoice-arabic):** تطبيقنا السابق الذي نشأ منه فصيح لأندرويد. وشكراً لكل من استخدمه وأرسل لنا ملاحظاته.
 - **[رياض أسوم](https://github.com/riadassoum):** مطوّر مشروع فصيح، الذي صنع أصواته وقواعد اللغة العربية فيه وتعديلات المحرك، وأتاحها مفتوحة المصدر.
 - **[Olga Yakovleva](https://github.com/Olga-Yakovleva) والمساهمون في [RHVoice](https://github.com/RHVoice/RHVoice):** المحرك الذي بُني عليه فصيح.
 - **[Jarbas](https://github.com/JarbasAl) من [TigreGotico](https://huggingface.co/TigreGotico):** لنموذج التشكيل راوي.
