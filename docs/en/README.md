@@ -79,6 +79,8 @@ From the options menu at the top of the screen you reach: **Settings**, **Manage
 
 The voice catalog has 114 voices in 26 languages, of two types. In none of them does a neural network generate the sound: the only neural part of Fasih is the diacritization of Arabic text.
 
+The voices our team trained (Zayd, Aseel, Reem and Aisha) are described in [Voices trained by Planet Blind Tech](voices.md).
+
 ### Standard RHVoice voices
 
 Statistical voices built with the standard RHVoice architecture. They are small and very fast.
@@ -421,6 +423,7 @@ Either way you press send yourself, and you can write at the top of the message 
 - **[Olga Yakovleva](https://github.com/Olga-Yakovleva) and the contributors to [RHVoice](https://github.com/RHVoice/RHVoice):** the engine Fasih is built on.
 - **[Jarbas](https://github.com/JarbasAl) of [TigreGotico](https://huggingface.co/TigreGotico):** for the Rawi diacritization model.
 - **[mush42](https://github.com/mush42):** for making [mantoq](https://github.com/mush42/mantoq) available. The phoneme set that Zayd's Arabic rules rely on is taken from it.
+- **Mr. Aseel Bashir:** for allowing us to use his voice to train the Aseel voice.
 - **The app's testers:** for trying it on many phones and Android versions.
 
 ### Contact us
@@ -432,3 +435,5 @@ From the **About** screen, or directly:
 - [Our Telegram channel](https://t.me/mohammad_loay222)
 - [Technical support account on Telegram](https://t.me/PlanetBlindTech): for any question or problem with the app.
 - [Email](mailto:planetblindtec@gmail.com)
+
+If you want to contribute to the project, with code, translations, pronunciation fixes or anything else, see the [contributing guide](../../CONTRIBUTING.md).

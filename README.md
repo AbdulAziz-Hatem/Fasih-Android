@@ -22,6 +22,8 @@ All speech is produced on the phone. The internet is used only to download voice
 
 The voice catalog has 114 voices in 26 languages, of two types. In none of them does a neural network generate the sound: the only neural part of Fasih is the diacritization of Arabic text.
 
+The voices our team trained (Zayd, Aseel, Reem and Aisha) are described in [Voices trained by Planet Blind Tech](docs/en/voices.md) (also [in Arabic](docs/ar/voices.md)).
+
 ### 1. Standard RHVoice voices
 
 Statistical voices built with the standard RHVoice architecture. They are small and very fast.
@@ -213,10 +215,19 @@ The app is a Gradle project. Building it needs JDK 17 and the Android SDK (API 3
 
 - `app/`: the source code of the app.
 - `native/`: the sources of the native libraries.
-- `docs/`: the user guide, in Arabic (`docs/ar`) and English (`docs/en`).
+- `docs/`: the user guide and the page of the voices our team trained, in Arabic (`docs/ar`) and English (`docs/en`).
 - `catalog/voices.json`: the voice catalog that **Manage voices** reads.
 - `voices/`: voice packages and their samples.
 - `update.json`: information about the latest version, read by the app when it checks for updates.
+- `CHANGELOG.md`: what changed in each version.
+- `CONTRIBUTING.md`: how to contribute to the project.
+- `NOTICE.md`: the notices of the work Fasih builds on.
+
+---
+
+## Contributing
+
+Contributions are welcome in every part of the project: code, translations, pronunciation, voices, documentation and bug reports. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start.
 
 ---
 
@@ -231,6 +242,7 @@ We sincerely thank everyone who helped bring this project to life, especially:
 - **Masanori Morise**, for the [WORLD](https://github.com/mmorise/World) vocoder that the Fasih Compact voices use.
 - **Microsoft**, for [ONNX Runtime](https://onnxruntime.ai), which runs the Rawi model.
 - **The owners of the datasets and voices** the voices were trained on, listed in the [Fasih documentation](https://github.com/riadassoum/Fasih/blob/main/docs/ar/09-credits.md).
+- **Mr. Aseel Bashir**, for allowing us to use his voice to train the Aseel voice.
 - **The app's testers**, for trying it on many phones and Android versions, which helped us solve as many voice and compatibility problems as possible.
 
 ---
