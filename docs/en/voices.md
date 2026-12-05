@@ -1,8 +1,8 @@
 # Voices trained by Planet Blind Tech
 
-This page lists all the voices our team has trained. They are available in Fasih for Android, in the [Fasih add-on](https://github.com/riadassoum/Fasih) for the NVDA screen reader on Windows, and in the [Fasih app for iOS](https://testflight.apple.com/join/TT6pD5be). In the add-on and the iOS app, Zayd comes in a version that Riad Assoum retrained with the Fasih recipe.
+This page lists all the voices our team has trained, and all of them are available in Fasih for Android. The Arabic voices are also available in the [Fasih add-on](https://github.com/riadassoum/Fasih) for the NVDA screen reader on Windows and in the [Fasih app for iOS](https://testflight.apple.com/join/TT6pD5be), where Zayd comes in a version that Riad Assoum retrained with the Fasih recipe.
 
-All our current voices are in Compact quality. We will train our next voices in both Compact and Premium quality.
+Our current Arabic voices are in Compact quality, and our English voice Adam comes in both Compact and Premium quality. We will train our next voices in both qualities.
 
 The other Fasih voices were trained by Riad Assoum and are documented in the [Fasih repository](https://github.com/riadassoum/Fasih/blob/main/docs/ar/02-voices.md). We only host their Android packages.
 
@@ -39,10 +39,25 @@ A calm, composed female voice, trained on synthetic data generated with the open
 
 [Listen to a sample of Aisha](https://raw.githubusercontent.com/PlanetBlindTech/Fasih-Android/main/voices/Arabic/Aisha/Aisha.mp3)
 
+## 3. Adam (English)
+
+A male voice in American English, with a conversational tone suited to dialogue and everyday text.
+
+- **Dataset:** trained on recordings from [RyanSpeech](https://arxiv.org/abs/2106.08468) by Rohola Zandie et al., studio recordings of a single professional voice actor, through the [idrak_ryanspeech](https://huggingface.co/datasets/m-aliabbas/idrak_ryanspeech) copy.
+- **Processing:** after cleaning the audio, resampling it to 24 kHz, and removing duplicate and low-quality clips, 7,851 clips remained, about 6.83 hours.
+- **Compact:** a statistical voice trained with the Fasih architecture, small and fast. Its Android package is about 35 MB.
+- **Premium:** a unit-selection voice assembled from the speaker's real recordings, with 371,284 units after pruning, compressed with Opus, with pitch and level matching. Its package is about 129 MB.
+
+The voice's packages for computers and Android are also available on [its page on Hugging Face](https://huggingface.co/Bkhkhkohoh/adam-fasih-release).
+
+[Listen to a sample of Adam (Compact)](https://raw.githubusercontent.com/PlanetBlindTech/Fasih-Android/main/voices/English/Adam/Adam.mp3)
+
+[Listen to a sample of Adam (Premium)](https://raw.githubusercontent.com/PlanetBlindTech/Fasih-Android/main/voices/English/Premium/Adam-Premium.mp3)
+
 ## Premium versions of Zayd and Aseel
 
 Riad Assoum trained Premium versions of Zayd and Aseel from our team's data. They are documented in the [Fasih repository](https://github.com/riadassoum/Fasih/blob/main/docs/ar/02-voices.md).
 
 ## License
 
-All these voices are licensed under the same license as the app, the [GNU General Public License version 3](../../LICENSE).
+All these voices are licensed under the same license as the app, the [GNU General Public License version 3](../../LICENSE), except Adam. Its training data (RyanSpeech) is under a non-commercial Creative Commons license, so Adam is for personal, research and educational non-commercial use only, and is not covered by the GPL.
