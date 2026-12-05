@@ -48,7 +48,7 @@ A male voice in American English, with a conversational tone suited to dialogue 
 - **Compact:** a statistical voice trained with the Fasih architecture, small and fast. Its Android package is about 35 MB.
 - **Premium:** a unit-selection voice assembled from the speaker's real recordings, with 371,284 units after pruning, compressed with Opus, with pitch and level matching. Its package is about 129 MB.
 
-The voice's packages for computers and Android are also available on [its page on Hugging Face](https://huggingface.co/Bkhkhkohoh/adam-fasih-release).
+The Compact Android package is in [the voice's folder](../../voices/English/Adam), and the computer packages (Compact for the Fasih add-on, and Premium for computers and Android) are on [the releases page](https://github.com/PlanetBlindTech/Fasih-Android/releases/tag/voices).
 
 [Listen to a sample of Adam (Compact)](https://raw.githubusercontent.com/PlanetBlindTech/Fasih-Android/main/voices/English/Adam/Adam.mp3)
 
@@ -60,4 +60,4 @@ Riad Assoum trained Premium versions of Zayd and Aseel from our team's data. The
 
 ## License
 
-All these voices are licensed under the same license as the app, the [GNU General Public License version 3](../../LICENSE), except Adam. Its training data (RyanSpeech) is under a non-commercial Creative Commons license, so Adam is for personal, research and educational non-commercial use only, and is not covered by the GPL.
+All these voices are licensed under the same license as the app, the [GNU General Public License version 3](../../LICENSE), except Adam, which is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), the license under which the author of its training data (RyanSpeech) publishes it. Adam is for personal, research and educational non-commercial use only, and is not covered by the GPL. See [its license file](../../voices/English/Adam/LICENSE.md).

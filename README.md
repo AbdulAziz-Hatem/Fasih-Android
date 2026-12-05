@@ -257,7 +257,9 @@ We sincerely thank everyone who helped bring this project to life, especially:
 
 ## License
 
-The app is licensed under the [GNU General Public License, version 3](LICENSE) (GPL-3.0). Third-party components and their licenses are listed in [NOTICE.md](NOTICE.md). Each voice has its own license, depending on the source of its data, as described in the Fasih documentation.
+The app is licensed under the [GNU General Public License, version 3](LICENSE) (GPL-3.0). Third-party components and their licenses are listed in [NOTICE.md](NOTICE.md).
+
+Voices are separate works that the app downloads only when the user chooses to; they are not part of the app. Each voice has its own license, depending on the source of its data. The voices our team trained are licensed under GPL-3.0, except Adam, which is licensed under CC BY-NC 4.0 (non-commercial use only), as stated in [its license file](voices/English/Adam/LICENSE.md). The other voices keep the licenses given by their sources, described in the Fasih documentation and on their own pages.
 
 ---
 

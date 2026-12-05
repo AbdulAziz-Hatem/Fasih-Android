@@ -749,7 +749,7 @@
           "quality": "compact",
           "architecture": "world",
           "packageFormat": "android",
-          "dataUrl": "https://huggingface.co/Bkhkhkohoh/adam-fasih-release/resolve/main/Adam_Android.zip",
+          "dataUrl": "https://raw.githubusercontent.com/PlanetBlindTech/Fasih-Android/main/voices/English/Adam/Adam_Android.zip",
           "sha256": "9bb6b76042431d54b92eb4c8977c32ef5ae330fe43dc01ec99944058b4e14df3",
           "sizeBytes": 35045599,
           "sampleUrl": "https://raw.githubusercontent.com/PlanetBlindTech/Fasih-Android/main/voices/English/Adam/Adam.mp3",

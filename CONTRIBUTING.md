@@ -90,7 +90,7 @@ The native libraries are prebuilt in `app/src/main/jniLibs`, and their sources a
 
 ## Rights and licensing
 
-Fasih for Android is developed by the [Planet Blind Tech](https://github.com/PlanetBlindTech) team and is licensed under the [GNU General Public License version 3](LICENSE). The voices our team trained are licensed under the same license, except Adam, whose training data allows only non-commercial use (see [docs/en/voices.md](docs/en/voices.md)).
+Fasih for Android is developed by the [Planet Blind Tech](https://github.com/PlanetBlindTech) team and is licensed under the [GNU General Public License version 3](LICENSE). The voices our team trained are licensed under the same license, except Adam, which is licensed under CC BY-NC 4.0 for non-commercial use only (see [its license file](voices/English/Adam/LICENSE.md)).
 
 - By contributing, you agree that your contribution is licensed under GPL-3.0, and you confirm that you have the right to submit it.
 - Keep copyright notices, [NOTICE.md](NOTICE.md) and the credits intact. Do not remove or change the names of the team or of the authors of the work Fasih builds on.
