@@ -812,8 +812,8 @@
         },
         {
           "id": "Evan",
-          "nameEn": "Evan",
-          "nameAr": "Evan",
+          "nameEn": "Evan (Compact)",
+          "nameAr": "Evan (Compact)",
           "languageId": "English",
           "voiceDirLang": "English",
           "gender": "male",
@@ -881,6 +881,24 @@
           "quality": "official",
           "architecture": "hts",
           "packageFormat": "rhvoice"
+        },
+        {
+          "id": "Linda-Premium",
+          "nameEn": "Linda (Premium)",
+          "nameAr": "Linda (Premium)",
+          "languageId": "English",
+          "voiceDirLang": "English",
+          "gender": "female",
+          "version": "1.0",
+          "quality": "premium",
+          "architecture": "unit",
+          "packageFormat": "fasih_nvda",
+          "dataUrl": "https://huggingface.co/Bkhkhkohoh/linda-nvda-release/resolve/main/Fasih-voice-Linda-Premium.zip",
+          "dataMd5": "QQEpFaeCDJlFha8FQP5v/Q==",
+          "sizeBytes": 388282249,
+          "sampleUrl": "https://raw.githubusercontent.com/PlanetBlindTech/Fasih-Android/main/voices/English/Premium/Linda-Premium.mp3",
+          "hasSample": true,
+          "hasConsonantRepair": false
         },
         {
           "id": "Lyubov",
