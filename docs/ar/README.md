@@ -114,7 +114,7 @@
 أصوات لم يدرّبها فريقنا ولا رياض أسوم، وليست من أصوات مشروع RHVoice الرسمي:
 
 - **Jenny (الإنجليزية):** صوت RHVoice قياسي، منقول من [إضافته](https://nvda.ru/nvda-rhvoice) في متجر إضافات NVDA الروسي، [nvda.ru](https://nvda.ru). ولا تذكر الإضافة صاحبها إلا بأنه من المساهمين في مشروع RHVoice.
-- **Linda (Premium، الإنجليزية):** صوت بجودة Premium درّبه فريق jff على مجموعة بيانات [LJ Speech](https://keithito.com/LJ-Speech-Dataset/)، وهي قراءة ليندا جونسون لمشروع LibriVox، وتسجيلاتها ملك عام. منقول من [صفحته على Hugging Face](https://huggingface.co/Bkhkhkohoh/linda-nvda-release).
+- **Linda (Premium، الإنجليزية):** صوت بجودة Premium درّبه فريق jff على مجموعة بيانات [LJ Speech](https://keithito.com/LJ-Speech-Dataset/)، وهي قراءة ليندا جونسون لمشروع LibriVox، وتسجيلاتها ملك عام. ومستضاف في [إصدار الأصوات](https://github.com/PlanetBlindTech/Fasih-Android/releases/tag/voices) لدينا.
 
 ### كيف تختار
 
