@@ -78,10 +78,13 @@ jobs:
           cmake --build build -j"$(nproc)" --target RHVoice_core
 
           CORE_LIB_DIR="$(dirname "$(find /tmp/RHVoice/build -name 'libRHVoice_core.so' | head -n1)")"
-          g++ -std=gnu++17 -O2 -Wall -Wextra \
+          g++ -std=gnu++17 -O2 -Wall -Wextra -include cstdint \
             -I "${{ github.workspace }}/native/fasih-adapt" \
             -I /tmp/RHVoice/src/include \
+            -I /tmp/RHVoice/src/third-party \
+            -I /tmp/RHVoice/src/third-party/rapidxml \
             -I /tmp/RHVoice/src/third-party/utf8 \
+            -I /tmp/RHVoice/src/hts_engine \
             -I /tmp/RHVoice/external/libs/boost/include \
             "${{ github.workspace }}/native/fasih-adapt/fasih_hts_voice.cpp" \
             "${{ github.workspace }}/native/fasih-adapt/fasih_features.cpp" \
