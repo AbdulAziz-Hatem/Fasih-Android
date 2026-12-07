@@ -64,6 +64,7 @@ jobs:
               open(p, "w").write(s)
           PY
           cmake -S . -B build \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
             -DCMAKE_BUILD_TYPE=Release \
             -DWITH_DATA=OFF \
             -DENABLE_SONIC=OFF \
@@ -72,7 +73,8 @@ jobs:
             -DBUILD_CLIENT=OFF \
             -DBUILD_SERVICE=OFF \
             -DBUILD_SPEECHDISPATCHER_MODULE=OFF \
-            -DCMAKE_CXX_FLAGS="-std=gnu++17 -I/tmp/RHVoice/external/libs/boost/include"
+            -DCMAKE_C_FLAGS="-std=gnu11" \
+            -DCMAKE_CXX_FLAGS="-std=gnu++17 -include cstdint -I/tmp/RHVoice/external/libs/boost/include"
           cmake --build build -j"$(nproc)" --target RHVoice_core
 
           CORE_LIB_DIR="$(dirname "$(find /tmp/RHVoice/build -name 'libRHVoice_core.so' | head -n1)")"
@@ -132,6 +134,7 @@ jobs:
             EXTRA=""
             if [ "$ABI" = "armeabi-v7a" ]; then EXTRA="-DANDROID_ARM_NEON=ON"; fi
             cmake -S opus -B "opus_build_${ABI}" \
+              -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
               -DCMAKE_TOOLCHAIN_FILE="${TC}" \
               -DANDROID_ABI="${ABI}" \
               -DANDROID_PLATFORM=android-21 \

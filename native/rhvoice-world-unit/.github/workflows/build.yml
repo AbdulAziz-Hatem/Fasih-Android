@@ -48,6 +48,7 @@ jobs:
             EXTRA=""
             if [ "$ABI" = "armeabi-v7a" ]; then EXTRA="-DANDROID_ARM_NEON=ON"; fi
             cmake -S opus -B "opus_build_${ABI}" \
+              -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
               -DCMAKE_TOOLCHAIN_FILE="${TC}" \
               -DANDROID_ABI="${ABI}" \
               -DANDROID_PLATFORM=android-21 \
