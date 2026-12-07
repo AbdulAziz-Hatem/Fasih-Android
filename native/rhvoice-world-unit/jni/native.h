@@ -109,6 +109,12 @@ JNIEXPORT jstring JNICALL Java_org_pbt_fasih_TTSEngine_doGetCachedPackageDir
 JNIEXPORT jstring JNICALL Java_org_pbt_fasih_TTSEngine_doGetPackageDirFromServer
   (JNIEnv *, jobject);
 
+JNIEXPORT jobjectArray JNICALL Java_org_pbt_fasih_TTSEngine_doExtractLabels
+  (JNIEnv *, jobject, jstring, jstring);
+
+JNIEXPORT jstring JNICALL Java_org_pbt_fasih_TTSEngine_doAdaptVoice
+  (JNIEnv *, jobject, jstring, jstring, jstring, jstring, jobjectArray, jobjectArray, jobject);
+
 #ifdef __cplusplus
 }
 #endif

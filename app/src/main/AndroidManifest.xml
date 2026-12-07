@@ -14,7 +14,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <application
         android:name=".MyApplication"
@@ -148,6 +150,12 @@
             android:theme="@style/Theme.RHVoice" />
 
         <activity
+            android:name=".VoiceStudioActivity"
+            android:exported="false"
+            android:label="@string/voice_studio_title"
+            android:theme="@style/Theme.RHVoice" />
+
+        <activity
             android:name=".VoicesListActivity"
             android:exported="false"
             android:label=""
@@ -164,6 +172,11 @@
             android:name=".VoiceDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+
+        <service
+            android:name=".VoiceAdaptService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProcessing|dataSync" />
 
         <receiver
             android:name=".VoiceDownloadService$CancelReceiver"

@@ -102,6 +102,9 @@ public class MainActivity extends AppCompatActivity {
         if (id == R.id.action_manage_voices) {
             startActivity(new Intent(this, VoiceLanguagesActivity.class));
             return true;
+        } else if (id == R.id.action_voice_studio) {
+            startActivity(new Intent(this, VoiceStudioActivity.class));
+            return true;
         } else if (id == R.id.action_settings) {
             startActivity(new Intent(this, SettingsActivity.class));
             return true;

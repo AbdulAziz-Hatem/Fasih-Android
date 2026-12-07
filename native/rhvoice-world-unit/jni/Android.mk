@@ -52,10 +52,12 @@ include $(BUILD_STATIC_LIBRARY)
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := RHVoice_jni
-LOCAL_SRC_FILES := native.cpp
+LOCAL_SRC_FILES := native.cpp $(patsubst $(LOCAL_PATH)/%, %, $(wildcard $(LOCAL_PATH)/fasih_adapt/*.cpp))
+LOCAL_C_INCLUDES := $(LOCAL_PATH)/fasih_adapt
 LOCAL_WHOLE_STATIC_LIBRARIES := RHVoice_core hts_engine
 LOCAL_STATIC_LIBRARIES := fasih_opus
 LOCAL_CFLAGS := $(MY_COMMON_DEFINES)
+LOCAL_CPPFLAGS := -std=c++17
 ifeq ($(TARGET_ARCH_ABI),arm64-v8a)
 LOCAL_LDFLAGS += -Wl,-z,max-page-size=16384
 endif

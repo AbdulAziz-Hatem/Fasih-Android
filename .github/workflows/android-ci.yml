@@ -1,0 +1,232 @@
+name: Fasih Android CI (C++ Adaptation + NDK + APK)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpp-adapt-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install C++ build dependencies
+        run: |
+          sudo apt-get -q -y update
+          sudo apt-get -q -y install build-essential cmake scons
+
+      - name: Run C++ fasih_adapt unit tests with ASan and UBSan
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined \
+            -I native/fasih-adapt \
+            native/fasih-adapt/fasih_hts_voice.cpp \
+            native/fasih-adapt/fasih_features.cpp \
+            native/fasih-adapt/fasih_align.cpp \
+            native/fasih-adapt/fasih_adapt.cpp \
+            native/fasih-adapt/tests/test_fasih_adapt.cpp \
+            -o /tmp/test_fasih_adapt
+          /tmp/test_fasih_adapt app/src/main/assets/data/voices/Arabic/Zayd
+
+      - name: Build RHVoice_core (Linux) and run 5-sentence Golden Round-Trip check
+        run: |
+          git clone --branch 1.18.4 --depth 1 --recurse-submodules --shallow-submodules https://github.com/RHVoice/RHVoice.git /tmp/RHVoice
+          cd /tmp/RHVoice
+          scons external/libs/boost/include/boost
+          cp -r "${{ github.workspace }}/native/rhvoice-world-unit/world" src/core/world
+          patch -p1 < "${{ github.workspace }}/native/rhvoice-world-unit/patches/rhvoice-world-vocoder.patch"
+          cp "${{ github.workspace }}/native/rhvoice-world-unit/arabic_lang/arabic.hpp" src/include/core/arabic.hpp
+          cp "${{ github.workspace }}/native/rhvoice-world-unit/arabic_lang/arabic.cpp" src/core/arabic.cpp
+          python3 - <<'PY'
+          lp = "src/core/language.cpp"
+          ls = open(lp).read()
+          t1 = '#include "core/vietnamese.hpp"\n'
+          t2 = 'register_language<vietnamese_info>("Vietnamese",1);\n'
+          assert t1 in ls and t2 in ls
+          ls = ls.replace(t1, t1 + '#include "core/arabic.hpp"\n', 1)
+          ls = ls.replace(t2, t2 + '    register_language<arabic_info>("Arabic",1);\n', 1)
+          open(lp, "w").write(ls)
+          p = "src/core/hts_vocoder_wrapper.cpp"
+          s = open(p).read()
+          if "#ifndef M_PI" not in s:
+              s = s.replace("#include <cmath>\n", "#include <cmath>\n#ifndef M_PI\n#define M_PI 3.14159265358979323846\n#endif\n", 1)
+              open(p, "w").write(s)
+          PY
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DWITH_DATA=OFF \
+            -DENABLE_SONIC=OFF \
+            -DBUILD_UTILS=OFF \
+            -DBUILD_TESTS=OFF \
+            -DBUILD_CLIENT=OFF \
+            -DBUILD_SERVICE=OFF \
+            -DBUILD_SPEECHDISPATCHER_MODULE=OFF \
+            -DCMAKE_CXX_FLAGS="-std=gnu++17 -I/tmp/RHVoice/external/libs/boost/include"
+          cmake --build build -j"$(nproc)" --target RHVoice_core
+
+          CORE_LIB_DIR="$(dirname "$(find /tmp/RHVoice/build -name 'libRHVoice_core.so' | head -n1)")"
+          g++ -std=gnu++17 -O2 -Wall -Wextra \
+            -I "${{ github.workspace }}/native/fasih-adapt" \
+            -I /tmp/RHVoice/src/include \
+            -I /tmp/RHVoice/src/third-party/utf8 \
+            -I /tmp/RHVoice/external/libs/boost/include \
+            "${{ github.workspace }}/native/fasih-adapt/fasih_hts_voice.cpp" \
+            "${{ github.workspace }}/native/fasih-adapt/fasih_features.cpp" \
+            "${{ github.workspace }}/native/fasih-adapt/fasih_align.cpp" \
+            "${{ github.workspace }}/native/fasih-adapt/fasih_adapt.cpp" \
+            "${{ github.workspace }}/native/fasih-adapt/tests/test_roundtrip_rhvoice.cpp" \
+            -L "${CORE_LIB_DIR}" -Wl,-rpath,"${CORE_LIB_DIR}" -lRHVoice_core \
+            -o /tmp/test_roundtrip_rhvoice
+
+          /tmp/test_roundtrip_rhvoice \
+            "${{ github.workspace }}/app/src/main/assets/data/languages/Arabic" \
+            "${{ github.workspace }}/app/src/main/assets/data/voices/Arabic/Zayd" \
+            /tmp/ci_adapted_voice
+
+  build-native-and-apk:
+    needs: cpp-adapt-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Install SCons
+        run: |
+          sudo apt-get -q -y update
+          sudo apt-get -q -y install scons
+
+      - name: Clone RHVoice 1.18.4 and Opus 1.5.2
+        run: |
+          git clone --branch 1.18.4 --depth 1 --recurse-submodules --shallow-submodules https://github.com/RHVoice/RHVoice.git /tmp/rhv_ndk/RHVoice
+          git clone --depth 1 -b v1.5.2 https://github.com/xiph/opus.git /tmp/rhv_ndk/opus
+
+      - name: Build static libopus 1.5.2 for Android (arm64-v8a & armeabi-v7a)
+        working-directory: /tmp/rhv_ndk
+        run: |
+          NDK_DIR="${ANDROID_HOME}/ndk/25.1.8937393"
+          if [ ! -d "${NDK_DIR}" ]; then
+            SDKM="$(command -v sdkmanager || ls -d ${ANDROID_HOME}/cmdline-tools/*/bin/sdkmanager | head -n1)"
+            yes | "${SDKM}" --sdk_root="${ANDROID_HOME}" "ndk;25.1.8937393" >/dev/null
+          fi
+          TC="${NDK_DIR}/build/cmake/android.toolchain.cmake"
+          for ABI in arm64-v8a armeabi-v7a; do
+            EXTRA=""
+            if [ "$ABI" = "armeabi-v7a" ]; then EXTRA="-DANDROID_ARM_NEON=ON"; fi
+            cmake -S opus -B "opus_build_${ABI}" \
+              -DCMAKE_TOOLCHAIN_FILE="${TC}" \
+              -DANDROID_ABI="${ABI}" \
+              -DANDROID_PLATFORM=android-21 \
+              ${EXTRA} \
+              -DCMAKE_BUILD_TYPE=Release \
+              -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+              -DOPUS_BUILD_PROGRAMS=OFF \
+              -DOPUS_BUILD_TESTING=OFF
+            cmake --build "opus_build_${ABI}" -j"$(nproc)" --target opus
+          done
+
+      - name: Apply Fasih overlay + fasih-adapt into NDK tree and build libRHVoice_jni.so
+        working-directory: /tmp/rhv_ndk/RHVoice
+        run: |
+          OV="${{ github.workspace }}/native/rhvoice-world-unit"
+          scons external/libs/boost/include/boost
+          cp -r "${OV}/world" src/core/world
+          patch -p1 < "${OV}/patches/rhvoice-world-vocoder.patch"
+          cp "${OV}/arabic_lang/arabic.hpp" src/include/core/arabic.hpp
+          cp "${OV}/arabic_lang/arabic.cpp" src/core/arabic.cpp
+          cp "${OV}/unit/us_core.hpp" src/include/core/us_core.hpp
+          cp "${OV}/unit/us_engine_impl.hpp" src/include/core/us_engine_impl.hpp
+          cp "${OV}/unit/us_core.cpp" src/core/us_core.cpp
+          cp "${OV}/unit/us_engine_impl.cpp" src/core/us_engine_impl.cpp
+          mkdir -p src/core/miniz
+          cp "${OV}/unit/miniz/miniz.c" src/core/miniz/miniz.c
+          cp "${OV}/unit/miniz/miniz.h" src/core/miniz/miniz.h
+          python3 - <<'PY'
+          lp = "src/core/language.cpp"
+          ls = open(lp).read()
+          t1 = '#include "core/vietnamese.hpp"\n'
+          t2 = 'register_language<vietnamese_info>("Vietnamese",1);\n'
+          assert t1 in ls and t2 in ls
+          ls = ls.replace(t1, t1 + '#include "core/arabic.hpp"\n', 1)
+          ls = ls.replace(t2, t2 + '    register_language<arabic_info>("Arabic",1);\n', 1)
+          open(lp, "w").write(ls)
+          hp = "src/include/core/hts_engine_pool.hpp"
+          hs = open(hp).read()
+          ht1 = '#include "str_hts_engine_impl.hpp"\n'
+          ht2 = '      prototypes.push_back(hts_engine_impl::pointer(new str_hts_engine_impl(info_)));\n'
+          assert ht1 in hs and ht2 in hs
+          hs = hs.replace(ht1, ht1 + '#include "us_engine_impl.hpp"\n', 1)
+          hs = hs.replace(ht2, '      if(is_unit_voice(info_))\n        prototypes.push_back(hts_engine_impl::pointer(new us_engine_impl(info_)));\n      else\n  ' + ht2, 1)
+          open(hp, "w").write(hs)
+          p = "src/core/hts_vocoder_wrapper.cpp"
+          s = open(p).read()
+          if "#ifndef M_PI" not in s:
+              s = s.replace("#include <cmath>\n", "#include <cmath>\n#ifndef M_PI\n#define M_PI 3.14159265358979323846\n#endif\n", 1)
+              open(p, "w").write(s)
+          g1 = "src/android/build.gradle"
+          open(g1, "w").write(open(g1).read().replace("ext.myMinSdkVersion = 19", "ext.myMinSdkVersion = 21"))
+          g2 = "src/android/RHVoice-core/build.gradle"
+          open(g2, "w").write(open(g2).read().replace("abiFilters 'armeabi-v7a', 'x86', 'arm64-v8a', 'x86_64'", "abiFilters 'armeabi-v7a', 'arm64-v8a'"))
+          PY
+          rm -rf src/android/RHVoice-core/src/main/jni
+          cp -r "${OV}/jni" src/android/RHVoice-core/src/main/jni
+          mkdir -p src/android/RHVoice-core/src/main/jni/fasih_adapt
+          cp "${{ github.workspace }}/native/fasih-adapt/"*.hpp "${{ github.workspace }}/native/fasih-adapt/"*.cpp src/android/RHVoice-core/src/main/jni/fasih_adapt/
+          mkdir -p src/android/RHVoice-core/src/main/jni/opus/include
+          cp -r ../opus/include/* src/android/RHVoice-core/src/main/jni/opus/include/
+          mkdir -p src/android/RHVoice-core/src/main/jni/prebuilt/arm64-v8a src/android/RHVoice-core/src/main/jni/prebuilt/armeabi-v7a
+          cp ../opus_build_arm64-v8a/libopus.a src/android/RHVoice-core/src/main/jni/prebuilt/arm64-v8a/
+          cp ../opus_build_armeabi-v7a/libopus.a src/android/RHVoice-core/src/main/jni/prebuilt/armeabi-v7a/
+
+          cd src/android
+          ./gradlew :RHVoice-core:mergeDevReleaseNativeLibs :RHVoice-core:stripDevReleaseDebugSymbols --no-daemon --stacktrace
+
+      - name: Update app jniLibs and verify symbols & 16KB alignment
+        run: |
+          SO_64="$(find /tmp/rhv_ndk/RHVoice/src/android/RHVoice-core/build/intermediates/stripped_native_libs -path '*/arm64-v8a/libRHVoice_jni.so' | head -n1)"
+          SO_32="$(find /tmp/rhv_ndk/RHVoice/src/android/RHVoice-core/build/intermediates/stripped_native_libs -path '*/armeabi-v7a/libRHVoice_jni.so' | head -n1)"
+          if [ -z "$SO_64" ]; then
+            SO_64="$(find /tmp/rhv_ndk/RHVoice/src/android/RHVoice-core/build/intermediates/cxx -path '*/obj/local/arm64-v8a/libRHVoice_jni.so' | head -n1)"
+            SO_32="$(find /tmp/rhv_ndk/RHVoice/src/android/RHVoice-core/build/intermediates/cxx -path '*/obj/local/armeabi-v7a/libRHVoice_jni.so' | head -n1)"
+          fi
+          cp "$SO_64" app/src/main/jniLibs/arm64-v8a/libRHVoice_jni.so
+          cp "$SO_32" app/src/main/jniLibs/armeabi-v7a/libRHVoice_jni.so
+          nm -D app/src/main/jniLibs/arm64-v8a/libRHVoice_jni.so | grep -q Java_org_pbt_fasih_TTSEngine_doAdaptVoice
+          nm -D app/src/main/jniLibs/arm64-v8a/libRHVoice_jni.so | grep -q Java_org_pbt_fasih_TTSEngine_doExtractLabels
+          nm -D app/src/main/jniLibs/armeabi-v7a/libRHVoice_jni.so | grep -q Java_org_pbt_fasih_TTSEngine_doAdaptVoice
+          readelf -l app/src/main/jniLibs/arm64-v8a/libRHVoice_jni.so | grep -A1 LOAD
+
+      - name: Run Android JVM unit tests and build Debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew testDebugUnitTest assembleDebug --no-daemon --stacktrace
+
+      - name: Upload verified APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fasih-android-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Upload updated native libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: fasih-native-libs
+          path: app/src/main/jniLibs/

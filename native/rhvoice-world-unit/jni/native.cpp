@@ -20,12 +20,19 @@
 #include <vector>
 #include <iterator>
 #include <map>
+#include <sstream>
 #include "utf8.h"
 #include "core/engine.hpp"
 #include "core/client.hpp"
 #include "core/utf.hpp"
 #include "core/document.hpp"
+#include "core/utterance.hpp"
+#include "core/language.hpp"
+#include "core/hts_labeller.hpp"
+#include "core/relation.hpp"
+#include "core/item.hpp"
 #include "core/event_logger.hpp"
+#include "fasih_adapt.hpp"
 #include "native.h"
 
 using namespace RHVoice;
@@ -615,5 +622,120 @@ JNIEXPORT jstring JNICALL Java_org_pbt_fasih_TTSEngine_doGetPackageDirFromServer
     return string_to_jstring(env, s);
   }
   return 0;
+  CATCH2(env,0)
+}
+
+JNIEXPORT jobjectArray JNICALL Java_org_pbt_fasih_TTSEngine_doExtractLabels
+  (JNIEnv *env, jobject obj, jstring jtext, jstring jprofile)
+{
+  TRY
+  Data* data=get_native_field<Data>(env,obj,data_field);
+  if(data==0 || !data->engine_ptr)
+    throw internal_exception("TTSEngine is not initialized or already shut down");
+  std::string profile_spec=jstring_to_string(env,jprofile);
+  voice_profile profile=data->engine_ptr->create_voice_profile(profile_spec);
+  if(profile.empty())
+    throw voice_not_found();
+  std::string text=jstring_to_string(env,jtext);
+  std::unique_ptr<document> doc=document::create_from_plain_text(data->engine_ptr,text.begin(),text.end(),content_text,profile);
+  doc->verbosity_settings.punctuation_mode=RHVoice_punctuation_none;
+  doc->set_flags(1);
+  std::vector<std::string> labels;
+  for(document::iterator sit=doc->begin();sit!=doc->end();++sit)
+    {
+      std::unique_ptr<utterance> utt=sit->create_utterance(sentence_position_single);
+      const hts_labeller& labeller=utt->get_language().get_hts_labeller();
+      const relation& seg_rel=utt->get_relation("Segment");
+      for(relation::const_iterator seg_iter(seg_rel.begin());seg_iter!=seg_rel.end();++seg_iter)
+        {
+          labels.push_back(labeller.eval_segment_label(*seg_iter));
+        }
+    }
+  jclass str_cls=check(env,env->FindClass("java/lang/String"));
+  jstring empty_str=check(env,env->NewStringUTF(""));
+  jobjectArray arr=check(env,env->NewObjectArray(static_cast<jsize>(labels.size()),str_cls,empty_str));
+  env->DeleteLocalRef(empty_str);
+  for(size_t i=0;i<labels.size();++i)
+    {
+      jstring jl=string_to_jstring(env,labels[i]);
+      env->SetObjectArrayElement(arr,static_cast<jsize>(i),jl);
+      check(env);
+      env->DeleteLocalRef(jl);
+    }
+  env->DeleteLocalRef(str_cls);
+  return arr;
+  CATCH2(env,0)
+}
+
+JNIEXPORT jstring JNICALL Java_org_pbt_fasih_TTSEngine_doAdaptVoice
+  (JNIEnv *env, jobject, jstring jbase_dir, jstring jout_dir, jstring jname, jstring jgender,
+   jobjectArray jwav_paths, jobjectArray jpacked_labels, jobject jprogress)
+{
+  TRY
+  fasih_adapt::AdaptRequest req;
+  req.base_voice_dir=jstring_to_string(env,jbase_dir);
+  req.out_voice_dir=jstring_to_string(env,jout_dir);
+  req.out_voice_name=jstring_to_string(env,jname);
+  req.gender=jstring_to_string(env,jgender);
+
+  jsize n_wav=jwav_paths?env->GetArrayLength(jwav_paths):0;
+  jsize n_lab=jpacked_labels?env->GetArrayLength(jpacked_labels):0;
+  if(n_wav<=0||n_wav!=n_lab)
+    throw internal_exception("Mismatched wavPaths and packedLabels length");
+
+  req.wav_paths.reserve(n_wav);
+  req.utterance_labels.reserve(n_wav);
+  for(jsize i=0;i<n_wav;++i)
+    {
+      jstring jw=static_cast<jstring>(env->GetObjectArrayElement(jwav_paths,i));
+      check(env);
+      jstring jl=static_cast<jstring>(env->GetObjectArrayElement(jpacked_labels,i));
+      check(env);
+      req.wav_paths.push_back(jstring_to_string(env,jw));
+      std::string packed=jstring_to_string(env,jl);
+      if(jw) env->DeleteLocalRef(jw);
+      if(jl) env->DeleteLocalRef(jl);
+      if(req.wav_paths.back().empty())
+        throw internal_exception("Empty wavPath element");
+      std::vector<std::string> u_labels;
+      std::istringstream iss(packed);
+      std::string line;
+      while(std::getline(iss,line))
+        {
+          if(!line.empty()&&line.back()=='\r') line.pop_back();
+          if(!line.empty()) u_labels.push_back(line);
+        }
+      req.utterance_labels.push_back(std::move(u_labels));
+    }
+
+  jmethodID on_prog_mid=0;
+  if(jprogress!=0)
+    {
+      jclass prog_cls=check(env,env->GetObjectClass(jprogress));
+      on_prog_mid=get_method(env,prog_cls,"onProgress","(ILjava/lang/String;)V");
+      env->DeleteLocalRef(prog_cls);
+    }
+
+  fasih_adapt::AdaptResult res;
+  bool ok=fasih_adapt::adapt_voice(
+    req, res,
+    [&](int pct, const std::string& stage) {
+      if(jprogress!=0&&on_prog_mid!=0)
+        {
+          jstring jstage=string_to_jstring(env,stage);
+          env->CallVoidMethod(jprogress,on_prog_mid,static_cast<jint>(pct),jstage);
+          if(jstage) env->DeleteLocalRef(jstage);
+          if(env->ExceptionCheck()) throw java_exception();
+        }
+    });
+
+  if(!ok||!res.success)
+    throw internal_exception(res.error_message.empty()?"Voice adaptation failed":res.error_message);
+
+  std::ostringstream out;
+  out << res.accepted_utterances << "|" << res.rejected_utterances << "|"
+      << res.user_f0_median_hz << "|" << res.dur_scale << "|"
+      << res.mcp_leaves_updated << "|" << res.lf0_leaves_updated;
+  return string_to_jstring(env,out.str());
   CATCH2(env,0)
 }

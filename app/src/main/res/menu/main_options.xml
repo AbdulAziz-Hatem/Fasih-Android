@@ -9,6 +9,12 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_voice_studio"
+        android:contentDescription="@string/action_voice_studio"
+        android:title="@string/action_voice_studio"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_settings"
         android:contentDescription="@string/action_settings"
         android:title="@string/action_settings"

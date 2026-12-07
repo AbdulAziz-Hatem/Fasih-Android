@@ -39,6 +39,21 @@ public final class TTSEngine {
 
     private native String doGetPackageDirFromServer();
 
+    private native String[] doExtractLabels(String text, String voiceProfile) throws RHVoiceException;
+
+    private native String doAdaptVoice(
+            String baseVoiceDir,
+            String outVoiceDir,
+            String outVoiceName,
+            String gender,
+            String[] wavPaths,
+            String[] packedLabels,
+            AdaptProgressListener progressListener) throws RHVoiceException;
+
+    public interface AdaptProgressListener {
+        void onProgress(int percent, String stage);
+    }
+
     static {
         NativeLibraries.ensureOnnxRuntime();
         System.loadLibrary("RHVoice_jni");
@@ -121,5 +136,31 @@ public final class TTSEngine {
 
     public String getPackageDirFromServer() {
         return doGetPackageDirFromServer();
+    }
+
+    public String[] extractLabels(String text, String voiceProfile) throws RHVoiceException {
+        if (TextUtils.isEmpty(text) || TextUtils.isEmpty(voiceProfile)) {
+            return new String[0];
+        }
+        try {
+            return doExtractLabels(sanitizeUtf16(text), voiceProfile);
+        } catch (UnsatisfiedLinkError e) {
+            throw new RHVoiceException("Native adaptation symbols require rebuilding libRHVoice_jni.so");
+        }
+    }
+
+    public String adaptVoice(
+            String baseVoiceDir,
+            String outVoiceDir,
+            String outVoiceName,
+            String gender,
+            String[] wavPaths,
+            String[] packedLabels,
+            AdaptProgressListener progressListener) throws RHVoiceException {
+        try {
+            return doAdaptVoice(baseVoiceDir, outVoiceDir, outVoiceName, gender, wavPaths, packedLabels, progressListener);
+        } catch (UnsatisfiedLinkError e) {
+            throw new RHVoiceException("Native adaptation engine requires rebuilding libRHVoice_jni.so");
+        }
     }
 }

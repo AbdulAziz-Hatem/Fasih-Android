@@ -5,9 +5,17 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-android-so:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - name: Checkout overlay repo
         uses: actions/checkout@v4
@@ -91,6 +99,13 @@ jobs:
           '
           rm -rf src/android/RHVoice-core/src/main/jni
           cp -r ../jni src/android/RHVoice-core/src/main/jni
+          if [ -d ../../fasih-adapt ]; then
+            mkdir -p src/android/RHVoice-core/src/main/jni/fasih_adapt
+            cp ../../fasih-adapt/*.hpp ../../fasih-adapt/*.cpp src/android/RHVoice-core/src/main/jni/fasih_adapt/
+          elif [ -d ../fasih-adapt ]; then
+            mkdir -p src/android/RHVoice-core/src/main/jni/fasih_adapt
+            cp ../fasih-adapt/*.hpp ../fasih-adapt/*.cpp src/android/RHVoice-core/src/main/jni/fasih_adapt/
+          fi
           mkdir -p src/android/RHVoice-core/src/main/jni/opus/include
           cp -r ../opus/include/* src/android/RHVoice-core/src/main/jni/opus/include/
           mkdir -p src/android/RHVoice-core/src/main/jni/prebuilt/arm64-v8a src/android/RHVoice-core/src/main/jni/prebuilt/armeabi-v7a
@@ -135,6 +150,8 @@ jobs:
           ls -lh out_so/stripped/*/* out_so/unstripped/*/*
           nm -D out_so/stripped/arm64-v8a/libRHVoice_jni.so | grep Java_org_pbt_fasih_TTSEngine
           nm -D out_so/stripped/armeabi-v7a/libRHVoice_jni.so | grep Java_org_pbt_fasih_TTSEngine
+          nm -D out_so/stripped/arm64-v8a/libRHVoice_jni.so | grep -q Java_org_pbt_fasih_TTSEngine_doAdaptVoice
+          nm -D out_so/stripped/arm64-v8a/libRHVoice_jni.so | grep -q Java_org_pbt_fasih_TTSEngine_doExtractLabels
           readelf -d out_so/stripped/arm64-v8a/libRHVoice_jni.so | grep -E "NEEDED|SONAME"
           readelf -d out_so/stripped/armeabi-v7a/libRHVoice_jni.so | grep -E "NEEDED|SONAME"
           readelf -l out_so/stripped/arm64-v8a/libRHVoice_jni.so | grep -A1 LOAD

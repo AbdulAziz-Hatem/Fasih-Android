@@ -1,0 +1,12 @@
+# Required for full Linux training with native/fasih-engine:
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.3
+numba>=0.58
+pyworld>=0.3.4
+pysptk>=0.2.0
+soundfile>=0.12
+soxr>=0.3.7
+
+# Recommended for automated Arabic ASR cleaning & smoke testing (Unit B/D):
+faster-whisper>=1.0.0
